@@ -7,8 +7,14 @@ fonts/
 
 # Intermediate report data files (generated during report pipeline)
 reports/week-*-data.json
+reports/.trace/
+
+# Local graph analysis output
+graphify-out/
 
 # Python cache
 __pycache__/
 *.pyc
 *.pyo
+/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.txt
+graphify-out/cache/

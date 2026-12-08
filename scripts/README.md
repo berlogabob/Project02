@@ -26,7 +26,8 @@ Workflow: `.github/workflows/weekly-report-ollama.yml`
 ```
 Project02/
 ├── scripts/
-│   ├── generate_weekly_report.py    # Main report generator
+│   ├── generate_weekly_report.py    # Compatibility entrypoint
+│   ├── kanban_report/               # Reusable numbered pipeline steps
 │   ├── generate_ai_summary.py       # AI summary with Ollama
 │   └── run-weekly-report.sh         # Local runner script
 ├── .github/workflows/
@@ -49,15 +50,18 @@ Uses **Ollama + qwen3.5:latest** for intelligent summaries:
 
 ## Configuration
 
-Edit team info in `scripts/generate_weekly_report.py`:
+Reuse the pipeline in another repository with environment variables:
 
-```python
-TEAM_ROLES = {
-    "naydino": "System Architecture & Integration",
-    "berlogabob": "Plotter & Materialization",
-    "electricianv001": "Generative Concepts & Fabrication"
-}
+```bash
+export KANBAN_REPO="owner/repo"
+export KANBAN_PROJECT_OWNER="owner"
+export KANBAN_PROJECT_NUMBER="1"
+export KANBAN_PROJECT_START="2026-03-02"
+python3 scripts/generate_weekly_report.py --week 1
 ```
+
+Step traces are written to `reports/.trace/` as `01StepOneInit.json`,
+`02StepTwoCalendar.json`, etc.
 
 ## Documentation
 
