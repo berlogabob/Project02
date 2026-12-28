@@ -2,7 +2,7 @@
 // Auto-generated: 2026-12-28
 // Project: The Oracle That Wears Us
 // Week Period: Dec 28 - Jan 03, 2027
-// SHA: acd3c78
+// SHA: 42466c8
 
 #import "../templates/daily-plan-template.typ": *
 
@@ -14,7 +14,7 @@
       bottom + left,
       dx: 5pt,
       dy: -8pt,
-      text(size: 7pt, fill: gray)[Generated 2026-12-28 · SHA: acd3c78 · model: qwen3.5:2b]
+      text(size: 7pt, fill: gray)[Generated 2026-12-28 · SHA: 42466c8 · model: qwen3.5:2b]
     )
     #place(
       bottom + right,
